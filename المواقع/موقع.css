@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صفحة تعريف + تسجيل</title>
+<style>
+  /* ------------------ BODY ------------------ */
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    overflow: hidden;
+  }
+
+  /* ------------------ LOGIN BOX ------------------ */
+  .login-box {
+    background: rgba(255,255,255,0.1);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    text-align: center;
+    width: 350px;
+    transition: all 0.5s ease;
+    position: relative;
+    z-index: 2;
+  }
+
+  .login-box h2 {
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    animation: fadeIn 1s ease forwards;
+  }
+
+  input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+  }
+
+  button {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ff512f, #dd2476);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    position: relative;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    box-shadow: 0 0 20px #ff512f;
+    transform: scale(1.1);
+  }
+
+  /* ------------------ ANIMATION ------------------ */
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(30px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+  /* ------------------ ABOUT SECTION ------------------ */
+  .about {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    animation: fadeIn 1s ease forwards;
+  }
+
+  .about img {
+    width: 200px;
+    border-radius: 50%;
+    margin-bottom: 20px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.4);
+    animation: slideIn 1s ease forwards;
+  }
+
+  .about h1 {
+    margin: 10px 0;
+    animation: glow 2s infinite alternate;
+  }
+
+  .about p {
+    max-width: 600px;
+    line-height: 1.6;
+    margin-top: 20px;
+    animation: fadeIn 2s ease forwards;
+  }
+
+  @keyframes slideIn {
+    from {transform: translateY(-50px); opacity: 0;}
+    to {transform: translateY(0); opacity: 1;}
+  }
+
+  @keyframes glow {
+    from {text-shadow: 0 0 10px #00c6ff;}
+    to {text-shadow: 0 0 30px #0072ff;}
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ------------------ LOGIN ------------------ -->
+<div class="login-box" id="loginBox">
+  <h2>تسجيل الدخول</h2>
+  <input type="text" id="username" placeholder="اسم المستخدم">
+  <input type="password" id="password" placeholder="كلمة المرور">
+  <button id="loginBtn">تسجيل الدخول</button>
+</div>
+
+<!-- ------------------ ABOUT ------------------ -->
+<div class="about" id="aboutPage">
+  <img src="https://via.placeholder.com/200" alt="صورة شخصية">
+  <h1>مرحبا! أنا زيد باتة</h1>
+  <p>
+    أنا شخص مهتم بالتكنولوجيا والتصميم، أحب تطوير المواقع والتجارب التفاعلية.  
+    أحب التعلم المستمر وتجربة أشياء جديدة في البرمجة والأنيميشن.  
+    أحب مشاركة معرفتي مع الآخرين وأستمتع بالمشاريع التي تجمع بين الإبداع والابتكار.
+  </p>
+</div>
+
+<script>
+  const loginBtn = document.getElementById("loginBtn");
+  const loginBox = document.getElementById("loginBox");
+  const aboutPage = document.getElementById("aboutPage");
+
+  // ------------------ زر يهرب لما يقرب الماوس ------------------
+  loginBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * 150 - 75;
+    const y = Math.random() * 50 - 25;
+    loginBtn.style.transform = `translate(${x}px, ${y}px)`;
+  });
+
+  // ------------------ بعد الضغط على زر الدخول ------------------
+  loginBtn.addEventListener("click", () => {
+    loginBox.style.display = "none";
+    aboutPage.style.display = "flex";
+  });
+</script>
+
+</body>
+</html>

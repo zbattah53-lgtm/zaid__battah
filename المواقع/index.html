@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صفحة تعريف زيد بطاح</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    overflow: hidden;
+  }
+
+  /* ------------------ LANGUAGE SELECT ------------------ */
+  .lang-select {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: #fff;
+    cursor: pointer;
+    font-weight: bold;
+  }
+
+  /* ألوان كل خيار */
+  .lang-select option[value="ar"] { background-color: #27ae60; color: #fff; }   /* أخضر */
+  .lang-select option[value="en"] { background-color: #2980b9; color: #fff; }   /* أزرق */
+  .lang-select option[value="es"] { background-color: #c0392b; color: #fff; }   /* أحمر */
+
+  /* ------------------ LOGIN BOX ------------------ */
+  .login-box {
+    background: rgba(255,255,255,0.1);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    text-align: center;
+    width: 350px;
+    transition: all 0.5s ease;
+    position: relative;
+    z-index: 2;
+  }
+
+  .login-box h2 { margin-bottom: 20px; letter-spacing: 1px; animation: fadeIn 1s ease forwards; }
+  input { width: 100%; padding: 12px; margin: 10px 0; border-radius: 10px; border: none; outline: none; font-size: 14px; }
+  button {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #ff512f, #dd2476);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    position: relative;
+    transition: 0.3s;
+  }
+  button:hover { box-shadow: 0 0 20px #ff512f; transform: scale(1.1); }
+
+  @keyframes fadeIn { from {opacity: 0; transform: translateY(30px);} to {opacity: 1; transform: translateY(0);} }
+
+  /* ------------------ ABOUT ------------------ */
+  .about {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    animation: fadeIn 1s ease forwards;
+    max-width: 800px;
+  }
+
+  /* ------------------ EPIC IMAGE ANIMATION ------------------ */
+  .about img {
+    width: 200px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 35px rgba(255,255,255,0.8);
+    animation: epicEntrance 2s ease forwards;
+  }
+
+  @keyframes epicEntrance {
+    0% { transform: translateY(-100px) scale(0) rotate(-30deg); opacity: 0; filter: brightness(50%); }
+    50% { transform: translateY(20px) scale(1.1) rotate(15deg); opacity: 1; filter: brightness(120%); }
+    70% { transform: translateY(-10px) scale(0.95) rotate(-10deg); }
+    100% { transform: translateY(0) scale(1) rotate(0deg); filter: brightness(100%); }
+  }
+
+  .about h1 { margin: 10px 0; font-size: 28px; animation: glow 2s infinite alternate; }
+  .about p { line-height: 1.8; font-size: 16px; margin-top: 20px; text-align: justify; animation: fadeIn 2s ease forwards; }
+
+  @keyframes glow { from {text-shadow: 0 0 10px #00c6ff;} to {text-shadow: 0 0 30px #0072ff;} }
+
+  /* ------------------ SOCIAL ICONS ------------------ */
+  .socials {
+    margin-top: 25px;
+    display: flex;
+    gap: 20px;
+  }
+  .socials a {
+    color: white;
+    font-size: 36px;
+    transition: 0.4s;
+    position: relative;
+  }
+  .socials a:hover {
+    transform: scale(1.4) rotate(-10deg);
+    text-shadow: 0 0 15px #fff, 0 0 30px #ff00ff, 0 0 45px #00ffff;
+  }
+
+</style>
+<!-- ------------------ FONT AWESOME ------------------ -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+
+<!-- ------------------ LANGUAGE SELECT ------------------ -->
+<select class="lang-select" id="langSelect">
+  <option value="ar">العربية</option>
+  <option value="en">English</option>
+  <option value="es">Español</option>
+</select>
+
+<!-- ------------------ LOGIN ------------------ -->
+<div class="login-box" id="loginBox">
+  <h2 id="loginTitle">تسجيل الدخول</h2>
+  <input type="text" id="username" placeholder="اسم المستخدم">
+  <input type="password" id="password" placeholder="كلمة المرور">
+  <button id="loginBtn">تسجيل الدخول</button>
+</div>
+
+<!-- ------------------ ABOUT ------------------ -->
+<div class="about" id="aboutPage">
+  <img src="photo.jpg" alt="صورة زيد بطاح">
+  <h1 id="aboutName">زيد بطاح</h1>
+  <p id="aboutText"></p>
+
+  <!-- ------------------ SOCIAL ICONS ------------------ -->
+  <div class="socials">
+    <a href="https://www.instagram.com/za._.xe/" target="_blank" title="Instagram">
+      <i class="fab fa-instagram"></i>
+    </a>
+    <a href="https://www.snapchat.com/add/za10xe" target="_blank" title="Snapchat">
+      <i class="fab fa-snapchat"></i>
+    </a>
+    <a href="mailto:zbattah53@gmail.com" title="Email">
+      <i class="fas fa-envelope"></i>
+    </a>
+  </div>
+</div>
+
+<script>
+const loginBtn = document.getElementById("loginBtn");
+const loginBox = document.getElementById("loginBox");
+const aboutPage = document.getElementById("aboutPage");
+const aboutText = document.getElementById("aboutText");
+
+// النص مع التقنيات
+const techText = `
+أنا مبرمج أردني شغوف بتطوير البرمجيات وبناء الحلول التقنية الذكية. أعمل حاليًا في شركة <strong>Hidden Brains – دبي</strong>، حيث أشارك في تطوير تطبيقات الويب والموبايل وحلول الذكاء الاصطناعي مع فريق محترف من المهندسين.  
+أتقن التقنيات التالية: <strong>JavaScript، Python، HTML & CSS، C++، Unity، Godot</strong>، وأسعى دائمًا لتعلم الجديد في عالم التكنولوجيا وتطوير مهاراتي باستمرار.
+`;
+
+// زر يهرب عند الماوس
+loginBtn.addEventListener("mouseover", () => {
+  const x = Math.random() * 150 - 75;
+  const y = Math.random() * 50 - 25;
+  loginBtn.style.transform = `translate(${x}px, ${y}px)`;
+});
+
+// بعد الضغط على زر الدخول
+loginBtn.addEventListener("click", () => {
+  loginBox.style.display = "none";
+  aboutPage.style.display = "flex";
+  aboutText.innerHTML = techText;
+});
+
+// نظام اللغات
+const translations = {
+  ar: { loginTitle: "تسجيل الدخول", loginBtn: "تسجيل الدخول" },
+  en: { loginTitle: "Login", loginBtn: "Login" },
+  es: { loginTitle: "Iniciar sesión", loginBtn: "Iniciar sesión" }
+};
+
+document.getElementById("langSelect").addEventListener("change", (e) => {
+  const lang = e.target.value;
+  document.getElementById("loginTitle").textContent = translations[lang].loginTitle;
+  document.getElementById("loginBtn").textContent = translations[lang].loginBtn;
+});
+</script>
+
+</body>
+</html>
